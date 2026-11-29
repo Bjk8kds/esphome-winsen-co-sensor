@@ -20,7 +20,7 @@ void ZE15COSensor::setup() {
   }
 
   if (this->qa_mode_enabled_) {
-    ESP_LOGCONFIG(TAG, "ZE15-CO in Q&A mode (update_interval: %us)", this->update_interval_ / 1000);
+    ESP_LOGCONFIG(TAG, "ZE15-CO in Q&A mode (update_interval: %" PRIu32 "s)", this->update_interval_ / 1000);
   } else {
     ESP_LOGCONFIG(TAG, "ZE15-CO in Initiative mode (real-time data)");
   }
@@ -183,7 +183,7 @@ void ZE15COSensor::send_command_(const uint8_t *command, uint8_t length) {
 void ZE15COSensor::dump_config() {
   ESP_LOGCONFIG(TAG, "ZE15-CO Carbon Monoxide Sensor:");
   if (this->qa_mode_enabled_) {
-    ESP_LOGCONFIG(TAG, "  Mode: Q&A (update_interval: %us)", this->update_interval_ / 1000);
+    ESP_LOGCONFIG(TAG, "  Mode: Q&A (update_interval: %" PRIu32 "s)", this->update_interval_ / 1000);
   } else {
     ESP_LOGCONFIG(TAG, "  Mode: Initiative (real-time)");
   }
