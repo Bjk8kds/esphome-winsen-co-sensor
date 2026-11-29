@@ -1,6 +1,5 @@
 #include "ze15_co.h"
 #include "esphome/core/log.h"
-#include <cinttypes>
 
 namespace esphome {
 namespace ze15_co {
