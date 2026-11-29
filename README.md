@@ -11,8 +11,9 @@ ESPHome custom/external components for Winsen electrochemical carbon monoxide (C
 
 | Sensor | Range | Status | Component |
 |--------|-------|--------|-----------|
-| **ZE15-CO** | 0-500 ppm | ✅ Ready | `ze15_co` |
-| **ZE07-CO** | 0-500 ppm | ✅ Ready | `ze07_co` |
+| **ZE15-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze15_co` |
+| **ZE07-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze07_co` |
+| **ZE730-CO** | 0-1000 ppm | 🔵 Planned | `ze730_co` |
 
 ## Features
 
