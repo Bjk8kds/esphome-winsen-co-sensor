@@ -190,7 +190,7 @@ void ZE07COSensor::send_command_(const uint8_t *command, uint8_t length) {
 void ZE07COSensor::dump_config() {
   ESP_LOGCONFIG(TAG, "ZE07-CO Carbon Monoxide Sensor:");
   ESP_LOGCONFIG(TAG, "  Mode: %s", this->mode_ == MODE_QA ? "Q&A" : "Passive");
-  ESP_LOGCONFIG(TAG, "  Update Interval: %u ms", this->update_interval_);
+  ESP_LOGCONFIG(TAG, "  Update Interval: %" PRIu32 " ms", this->update_interval_);
   LOG_SENSOR("  ", "CO", this->co_sensor_);
 }
 
