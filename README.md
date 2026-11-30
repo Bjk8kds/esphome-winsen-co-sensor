@@ -252,6 +252,7 @@ logger:
 - [Detailed Examples](example/)
 - [ZE07-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/manual/ze07-co.pdf)
 - [ZE15-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/manual/ze15-co.pdf)
+- [ZE730-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/manual/ze730-co.pdf)
 - [Winsen Official Website](https://www.winsen-sensor.com/)
 
 ## Contributing
