@@ -150,14 +150,14 @@ sensor:
 
 ## Operating Modes Comparison
 
-| Feature | ZE15-CO | ZE07-CO |
+| Feature | ZE07-CO | ZE15-CO |
 |---------|---------|---------|
-| **Mode Selection** | Automatic (based on `update_interval`) | Explicit (`mode` parameter) |
+| **Mode Selection** | Explicit (`mode` parameter) | Automatic (based on `update_interval`) |
 | **Initiative/Passive Mode** | ✅ Real-time data | ✅ Real-time data |
 | **Q&A Mode** | ✅ Supported | ✅ Supported |
-| **Sensor Fault Detection** | ✅ Available | ❌ Not available |
+| **Sensor Fault Detection** | ❌ Not available | ✅ Available |
 | **Min Q&A Interval** | 5 seconds | 5 seconds |
-| **Warm-up Time** | 30 seconds | 3 minutes |
+| **Warm-up Time** | 3 minutes | 30 seconds |
 
 ## Examples
 
