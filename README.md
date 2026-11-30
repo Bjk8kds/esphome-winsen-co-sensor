@@ -11,8 +11,8 @@ ESPHome custom/external components for Winsen electrochemical carbon monoxide (C
 
 | Sensor | Range | Status | Component |
 |--------|-------|--------|-----------|
-| **ZE15-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze15_co` |
 | **ZE07-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze07_co` |
+| **ZE15-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze15_co` |
 | **ZE730-CO** | 0-1000 ppm | 🔵 Planned | `ze730_co` |
 
 ## Features
@@ -32,24 +32,15 @@ ESPHome custom/external components for Winsen electrochemical carbon monoxide (C
 ```yaml
 external_components:
   - source: github://Bjk8kds/esphome-winsen-co-sensor
-    components: [ ze15_co, ze07_co ]
+    components: [ ze07_co, ze15_co ]
 ```
 
 ### Local Installation
 
-1. Copy the `components/ze15_co` or `components/ze07_co` folder to your ESPHome configuration directory
+1. Copy the `components/ze07_co` or `components/ze15_co` folder to your ESPHome configuration directory
 2. Use the component in your YAML configuration
 
 ## Wiring
-
-### ZE15-CO
-
-| ZE15-CO Pin | ESP32 Pin | Function |
-|-------------|-----------|----------|
-| PIN 15 | 5V | Power Supply (5-12V DC) |
-| PIN 5, 14 | GND | Ground |
-| PIN 8 | GPIO16 | TX → ESP RX |
-| PIN 7 | GPIO17 | RX ← ESP TX (for Q&A mode) |
 
 ### ZE07-CO
 
@@ -60,9 +51,41 @@ external_components:
 | PIN 8 | GPIO16 | TX → ESP RX |
 | PIN 7 | GPIO17 | RX ← ESP TX (required for Q&A mode) |
 
+### ZE15-CO
+
+| ZE15-CO Pin | ESP32 Pin | Function |
+|-------------|-----------|----------|
+| PIN 15 | 5V | Power Supply (5-12V DC) |
+| PIN 5, 14 | GND | Ground |
+| PIN 8 | GPIO16 | TX → ESP RX |
+| PIN 7 | GPIO17 | RX ← ESP TX (for Q&A mode) |
+
 > ⚠️ **Note**: ESP TX to sensor RX connection is only required for Q&A mode
 
 ## ⚙️ Configuration
+
+### ZE07-CO
+
+ZE07-CO requires **explicit mode selection**:
+
+#### Passive Mode (Default)
+```yaml
+sensor:
+  - platform: ze07_co
+    mode: PASSIVE  # Continuous data every second
+    co:
+      name: "CO Level"
+```
+
+#### Q&A Mode
+```yaml
+sensor:
+  - platform: ze07_co
+    mode: QA
+    update_interval: 60s  # Minimum 5s, default 60s
+    co:
+      name: "CO Level"
+```
 
 ### ZE15-CO
 
@@ -105,39 +128,7 @@ sensor:
       name: "CO Sensor Fault"
 ```
 
-### ZE07-CO
-
-ZE07-CO requires **explicit mode selection**:
-
-#### Passive Mode (Default)
-```yaml
-sensor:
-  - platform: ze07_co
-    mode: PASSIVE  # Continuous data every second
-    co:
-      name: "CO Level"
-```
-
-#### Q&A Mode
-```yaml
-sensor:
-  - platform: ze07_co
-    mode: QA
-    update_interval: 60s  # Minimum 5s, default 60s
-    co:
-      name: "CO Level"
-```
-
 ## Configuration Parameters
-
-### ZE15-CO
-
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `update_interval` | time | - | If set (≥5s): Q&A mode<br>If not set: Initiative mode |
-| `co` | sensor | - | CO concentration sensor |
-| `sensor_fault` | binary_sensor | - | Sensor fault detection |
-| `uart_id` | id | - | UART bus ID |
 
 ### ZE07-CO
 
@@ -146,6 +137,15 @@ sensor:
 | `mode` | string | `PASSIVE` | Operating mode: `PASSIVE` or `QA` |
 | `update_interval` | time | `60s` | Update interval for Q&A mode (≥5s) |
 | `co` | sensor | - | CO concentration sensor |
+| `uart_id` | id | - | UART bus ID |
+
+### ZE15-CO
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `update_interval` | time | - | If set (≥5s): Q&A mode<br>If not set: Initiative mode |
+| `co` | sensor | - | CO concentration sensor |
+| `sensor_fault` | binary_sensor | - | Sensor fault detection |
 | `uart_id` | id | - | UART bus ID |
 
 ## Operating Modes Comparison
@@ -163,21 +163,29 @@ sensor:
 
 ### Basic Configuration
 ```yaml
-# ZE15-CO - Real-time monitoring
-sensor:
-  - platform: ze15_co
-    co:
-      name: "CO Level"
-
 # ZE07-CO - Real-time monitoring
 sensor:
   - platform: ze07_co
+    co:
+      name: "CO Level"
+
+# ZE15-CO - Real-time monitoring
+sensor:
+  - platform: ze15_co
     co:
       name: "CO Level"
 ```
 
 ### Q&A Mode
 ```yaml
+# ZE07-CO - Q&A mode
+sensor:
+  - platform: ze07_co
+    mode: QA
+    update_interval: 60s
+    co:
+      name: "CO Level"
+
 # ZE15-CO - Q&A mode
 sensor:
   - platform: ze15_co
@@ -186,14 +194,6 @@ sensor:
       name: "CO Level"
     sensor_fault:
       name: "CO Sensor Status"
-
-# ZE07-CO - Q&A mode
-sensor:
-  - platform: ze07_co
-    mode: QA
-    update_interval: 60s
-    co:
-      name: "CO Level"
 ```
 
 ### Advanced Monitoring with Alerts
@@ -235,23 +235,23 @@ binary_sensor:
 - Allow sensor warm-up time (30s for ZE15-CO, 3min for ZE07-CO)
 
 ### Mode Issues
-- **ZE15-CO**: Check if `update_interval` is set correctly
 - **ZE07-CO**: Verify `mode` parameter and TX connection for Q&A mode
+- **ZE15-CO**: Check if `update_interval` is set correctly
 
 ### Debug Logging
 ```yaml
 logger:
   level: DEBUG
   logs:
-    ze15_co: VERY_VERBOSE
     ze07_co: VERY_VERBOSE
+    ze15_co: VERY_VERBOSE
 ```
 
 ## Documentation
 
 - [Detailed Examples](example/)
-- [ZE15-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/ze15-co-module-manual-v1_1.pdf)
-- [ZE07-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/ze07-co-module-1_7.pdf)
+- [ZE07-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/manual/ze07-co.pdf)
+- [ZE15-CO Datasheet (PDF)](https://www.winsen-sensor.com/d/files/manual/ze15-co.pdf)
 - [Winsen Official Website](https://www.winsen-sensor.com/)
 
 ## Contributing
