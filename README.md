@@ -232,7 +232,7 @@ binary_sensor:
 - Check power supply (5-12V)
 - Verify UART connections
 - Ensure 9600 baud rate
-- Allow sensor warm-up time (30s for ZE15-CO, 3min for ZE07-CO)
+- Allow sensor warm-up time (3min for ZE07-CO, 30s for ZE15-CO)
 
 ### Mode Issues
 - **ZE07-CO**: Verify `mode` parameter and TX connection for Q&A mode
