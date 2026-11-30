@@ -62,7 +62,7 @@ external_components:
 
 > ⚠️ **Note**: ESP TX to sensor RX connection is only required for Q&A mode
 
-## ⚙️ Configuration
+## Configuration
 
 ### ZE07-CO
 
