@@ -319,7 +319,7 @@ binary_sensor:
 - Verify UART connections
 - Ensure 9600 baud rate
 - Allow sensor warm-up time (3min for ZE07-CO, 30s for ZE15-CO, 3min for ZE730-CO)
-- ZE730-CO needs 5V ±0.5V and at least 20 minutes of pre-heating on first power-up
+- On first use, keep the module powered for at least 5 minutes (ZE07-CO, ZE15-CO) or 20 minutes (ZE730-CO) before trusting readings
 
 ### Mode Issues
 - **ZE07-CO**: Verify `mode` parameter and TX connection for Q&A mode
