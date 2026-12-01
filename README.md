@@ -273,6 +273,13 @@ sensor:
       name: "CO Level"
     sensor_fault:
       name: "CO Sensor Status"
+
+# ZE730-CO - Q&A mode (sensor_fault not available)
+sensor:
+  - platform: ze730_co
+    update_interval: 5s
+    co:
+      name: "CO Level"
 ```
 
 ### Advanced Monitoring with Alerts
@@ -303,7 +310,7 @@ binary_sensor:
       return id(co_indoor).state > 50;
     device_class: gas
 ```
-> ⚠️ Per Winsen's manual, these modules must not be used in systems related to human safety. The examples below are for monitoring/automation only and are not a substitute for a certified CO alarm.
+> ⚠️ Per Winsen's manual, these modules must not be used in systems related to human safety. The examples above are for monitoring/automation only and are not a substitute for a certified CO alarm.
 
 ## Troubleshooting
 
