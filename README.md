@@ -13,17 +13,17 @@ ESPHome external components for Winsen electrochemical carbon monoxide (CO) sens
 |--------|-------|--------|-----------|
 | **ZE07-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze07_co` |
 | **ZE15-CO** | 0-500 ppm | 🟡 Released, Pending Test | `ze15_co` |
-| **ZE730-CO** | 0-1000 ppm | 🔵 Planned | `ze730_co` |
+| **ZE730-CO** | 0-1000 ppm | 🟡 Released, Pending Test | `ze730_co` |
 
 ## Features
 
 - 📊 **Carbon Monoxide (CO)** measurement in ppm
-- 🔄 **Automatic mode selection** based on configuration (ZE15-CO)
+- 🔄 **Automatic mode selection** based on configuration (ZE15-CO, ZE730-CO)
 - 🔄 **Dual mode support** for ZE07-CO (Passive/Q&A modes)
-- 🚨 **Sensor fault detection** (ZE15-CO only)
+- 🚨 **Sensor fault detection** (ZE15-CO, ZE730-CO)
 - 🏠 **Home Assistant** integration ready
 - 📡 **UART communication** at 9600 baud
-- 🎯 **High precision**: 0.1 ppm resolution
+- 🎯 **Resolution**: 0.1 ppm (ZE07-CO, ZE15-CO), 1 ppm (ZE730-CO)
 
 ## Installation
 
@@ -32,12 +32,12 @@ ESPHome external components for Winsen electrochemical carbon monoxide (CO) sens
 ```yaml
 external_components:
   - source: github://Bjk8kds/esphome-winsen-co-sensor
-    components: [ ze07_co, ze15_co ]
+    components: [ ze07_co, ze15_co, ze730_co ]
 ```
 
 ### Local Installation
 
-1. Copy the `components/ze07_co` or `components/ze15_co` folder to your ESPHome configuration directory
+1. Copy the `components/ze07_co`, `components/ze15_co` or `components/ze730_co` folder to your ESPHome configuration directory
 2. Use the component in your YAML configuration
 
 ## Wiring
@@ -60,7 +60,18 @@ external_components:
 | PIN 8 | GPIO16 | TX → ESP RX |
 | PIN 7 | GPIO17 | RX ← ESP TX (for Q&A mode) |
 
+### ZE730-CO
+
+| ZE730-CO Pin | ESP32 Pin | Function |
+|--------------|-----------|----------|
+| PIN 1 | 5V | Power Supply (5V ±0.5V DC) |
+| PIN 2 | GND | Ground |
+| PIN 8 | GPIO16 | TX → ESP RX (3.3V level) |
+| PIN 9 | GPIO17 | RX ← ESP TX (3.3V level, for Q&A mode) |
+
 > ⚠️ **Note**: ESP TX to sensor RX connection is only required for Q&A mode
+
+> ⚠️ **ZE730-CO**: the supply range is narrower than ZE07/ZE15 (5V ±0.5V, not 5-12V).
 
 ## Configuration
 
@@ -128,6 +139,37 @@ sensor:
       name: "CO Sensor Fault"
 ```
 
+### ZE730-CO
+
+Like ZE15-CO, the component **automatically selects the operating mode** based on your configuration.
+The module powers on in Q&A mode and switches to active upload (Initiative) mode by itself after 10 seconds without a command, so no mode command is sent.
+
+#### Real-time Monitoring (Initiative Mode)
+**No `update_interval`** = Receives data every second, including the fault flag
+
+```yaml
+sensor:
+  - platform: ze730_co
+    co:
+      name: "Carbon Monoxide"
+    sensor_fault:
+      name: "CO Sensor Fault"
+```
+
+#### Periodic Monitoring (Q&A Mode)
+**With `update_interval`** = Requests data at specified intervals
+
+```yaml
+sensor:
+  - platform: ze730_co
+    update_interval: 5s  # Minimum 5s, enables Q&A mode
+    co:
+      name: "Carbon Monoxide"
+```
+
+> ℹ️ In Q&A mode `sensor_fault` is not available: the ZE730-CO Q&A response carries no fault flag, so the configuration is rejected if both are set.
+> With `update_interval` of 10s or more, the module falls back to active upload mode between requests (ESPHome shows a warning at validation).
+
 ## Configuration Parameters
 
 ### ZE07-CO
@@ -148,16 +190,26 @@ sensor:
 | `sensor_fault` | binary_sensor | - | Sensor fault detection |
 | `uart_id` | id | - | UART bus ID |
 
+### ZE730-CO
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `update_interval` | time | - | If set (≥5s): Q&A mode<br>If not set: Initiative mode |
+| `co` | sensor | - | CO concentration sensor |
+| `sensor_fault` | binary_sensor | - | Sensor short/open circuit fault (Initiative mode only) |
+| `uart_id` | id | - | UART bus ID |
+
 ## Operating Modes Comparison
 
-| Feature | ZE07-CO | ZE15-CO |
-|---------|---------|---------|
-| **Mode Selection** | Explicit (`mode` parameter) | Automatic (based on `update_interval`) |
-| **Initiative/Passive Mode** | ✅ Real-time data | ✅ Real-time data |
-| **Q&A Mode** | ✅ Supported | ✅ Supported |
-| **Sensor Fault Detection** | ❌ Not available | ✅ Available |
-| **Min Q&A Interval** | 5 seconds | 5 seconds |
-| **Warm-up Time** | 3 minutes | 30 seconds |
+| Feature | ZE07-CO | ZE15-CO | ZE730-CO |
+|---------|---------|---------|----------|
+| **Mode Selection** | Explicit (`mode` parameter) | Automatic (based on `update_interval`) | Automatic (based on `update_interval`) |
+| **Initiative/Passive Mode** | ✅ Real-time data | ✅ Real-time data | ✅ Real-time data |
+| **Q&A Mode** | ✅ Supported | ✅ Supported | ✅ Supported |
+| **Sensor Fault Detection** | ❌ Not available | ✅ Available | ✅ Initiative mode only |
+| **Min Q&A Interval** | 5 seconds | 5 seconds | 5 seconds |
+| **Fallback to Initiative** | ❌ No | After 30s without query | After 10s without command |
+| **Warm-up Time** | 3 minutes | 30 seconds | 3 minutes |
 
 ## Examples
 
@@ -172,6 +224,12 @@ sensor:
 # ZE15-CO - Real-time monitoring
 sensor:
   - platform: ze15_co
+    co:
+      name: "CO Level"
+
+# ZE730-CO - Real-time monitoring
+sensor:
+  - platform: ze730_co
     co:
       name: "CO Level"
 ```
@@ -229,14 +287,16 @@ binary_sensor:
 ## Troubleshooting
 
 ### No Data Received
-- Check power supply (5-12V)
+- Check power supply (5-12V for ZE07-CO/ZE15-CO, 5V ±0.5V for ZE730-CO)
 - Verify UART connections
 - Ensure 9600 baud rate
-- Allow sensor warm-up time (3min for ZE07-CO, 30s for ZE15-CO)
+- Allow sensor warm-up time (3min for ZE07-CO, 30s for ZE15-CO, 3min for ZE730-CO)
+- ZE730-CO needs 5V ±0.5V and at least 20 minutes of pre-heating on first power-up
 
 ### Mode Issues
 - **ZE07-CO**: Verify `mode` parameter and TX connection for Q&A mode
 - **ZE15-CO**: Check if `update_interval` is set correctly
+- **ZE730-CO**: Check if `update_interval` is set correctly; `sensor_fault` only works without it
 
 ### Debug Logging
 ```yaml
@@ -245,6 +305,7 @@ logger:
   logs:
     ze07_co: VERY_VERBOSE
     ze15_co: VERY_VERBOSE
+    ze730_co: VERY_VERBOSE
 ```
 
 ## Documentation
