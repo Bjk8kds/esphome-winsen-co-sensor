@@ -231,6 +231,7 @@ sensor:
 | **Min Q&A Interval** | 5 seconds | 5 seconds | 5 seconds |
 | **Fallback to Initiative** | ❌ No | After 30s without query | After 10s without command |
 | **Warm-up Time** | 3 minutes | 30 seconds | 3 minutes |
+| **First-use Warm-up** | ≥5 minutes | ≥5 minutes | ≥20 minutes |
 
 ## Examples
 
