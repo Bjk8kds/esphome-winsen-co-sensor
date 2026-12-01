@@ -14,7 +14,6 @@ from esphome.const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# ZE730-CO manual v1.0, Table 3: 9600 baud, 8 data bits, 1 stop bit, no parity
 FINAL_VALIDATE_SCHEMA = uart.final_validate_device_schema(
     "ze730_co",
     baud_rate=9600,
@@ -45,7 +44,7 @@ def validate_config(config):
                 f"You set {interval_seconds}s. "
                 "For real-time monitoring, remove update_interval to use Initiative mode."
             )
-        # Manual v1.0: the Q&A answer frame (0x86) carries no fault flag,
+        # Manual: the Q&A answer frame (0x86) carries no fault flag,
         # so sensor_fault can only be updated in Initiative (active upload) mode.
         if CONF_SENSOR_FAULT in config:
             raise cv.Invalid(
@@ -72,7 +71,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_CO): sensor.sensor_schema(
                 unit_of_measurement=UNIT_PARTS_PER_MILLION,
                 icon="mdi:molecule-co",
-                accuracy_decimals=0,  # Manual v1.0: resolution 1 ppm
+                accuracy_decimals=0,  # resolution 1 ppm
                 device_class=DEVICE_CLASS_CARBON_MONOXIDE,
                 state_class=STATE_CLASS_MEASUREMENT,
             ),
