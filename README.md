@@ -152,8 +152,8 @@ sensor:
       name: "CO Sensor Fault"
 ```
 
-> ℹ️ Without a command for 30s, the ZE15-CO switches back to Initiative mode by itself.
-> With `update_interval` of 30s or more, it streams data every second between requests;
+> ℹ️ Without a query for 30s, the ZE15-CO switches back to Initiative mode by itself.
+> With `update_interval` of 30s or more, it streams data every second between requests,
 > those frames are ignored, so one value is published per interval (ESPHome shows a warning at validation).
 
 ### ZE730-CO
@@ -184,8 +184,8 @@ sensor:
       name: "Carbon Monoxide"
 ```
 
-> ℹ️ Without a command for 10s, the ZE730-CO switches back to Initiative mode by itself.
-> With `update_interval` of 10s or more, it streams data every second between requests;
+> ℹ️ Without a query for 10s, the ZE730-CO switches back to Initiative mode by itself.
+> With `update_interval` of 10s or more, it streams data every second between requests,
 > those frames are ignored, so one value is published per interval (ESPHome shows a warning at validation).
 
 > ℹ️ `sensor_fault` is not available in Q&A mode: the ZE730-CO Q&A response carries no
@@ -229,9 +229,14 @@ sensor:
 | **Q&A Mode** | ✅ Supported | ✅ Supported | ✅ Supported |
 | **Sensor Fault Detection** | ❌ Not available | ✅ Available | ✅ Initiative mode only |
 | **Min Q&A Interval** | 5 seconds | 5 seconds | 5 seconds |
-| **Fallback to Initiative** | ❌ No | After 30s without query | After 10s without command |
+| **Module returns to Initiative** | ❌ No | After 30s without query | After 10s without query |
 | **Warm-up Time** | 3 minutes | 30 seconds | 3 minutes |
 | **First-use Warm-up** | ≥5 minutes | ≥5 minutes | ≥20 minutes |
+
+> ℹ️ **ZE15-CO / ZE730-CO**: in Q&A mode, the sensor switches back to Initiative mode by itself
+> if it receives no query for 30s (ZE15-CO) or 10s (ZE730-CO).
+> If `update_interval` is at or above that limit, the sensor streams data every second between requests,
+> those frames are ignored, so one value is still published per interval (ESPHome shows a warning at validation).
 
 ## Examples
 
