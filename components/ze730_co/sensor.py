@@ -52,7 +52,7 @@ def validate_config(config):
                 "sensor_fault is only available in Initiative mode: the ZE730-CO "
                 "Q&A response carries no fault flag. Remove update_interval or sensor_fault."
             )
-        # Manual v1.0: without a command for 10s, the module switches back to
+        # Manual: without a command for 10s, the module switches back to
         # active upload mode.
         if interval_ms >= 10000:
             _LOGGER.warning(
