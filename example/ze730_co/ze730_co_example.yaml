@@ -1,0 +1,60 @@
+esphome:
+  name: ze730-co-sensor
+  friendly_name: ZE730-CO Sensor
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+
+ota:
+  - platform: esphome
+
+logger:
+  level: DEBUG
+
+external_components:
+  - source: github://Bjk8kds/esphome-winsen-co-sensor
+    components: [ ze730_co ]
+
+uart:
+  id: uart_ze730
+  rx_pin: GPIO16  # ← ZE730-CO PIN8 (TX, 3.3V level)
+  tx_pin: GPIO17  # → ZE730-CO PIN9 (RX, 3.3V level), only needed for Q&A mode
+  baud_rate: 9600
+
+sensor:
+  # Initiative mode (no update_interval): data every second, with fault flag.
+  # Readings are ignored during the 3-minute pre-heating after boot.
+  - platform: ze730_co
+    uart_id: uart_ze730
+    co:
+      name: "Carbon Monoxide"
+      id: co_ze730
+    sensor_fault:
+      name: "CO Sensor Fault"
+
+  # Q&A mode alternative (sensor_fault is not available in this mode):
+  # - platform: ze730_co
+  #   uart_id: uart_ze730
+  #   update_interval: 5s  # Minimum 5s; at 10s or more the module falls back to active upload between requests
+  #   co:
+  #     name: "Carbon Monoxide"
+
+text_sensor:
+  - platform: template
+    name: "CO Level Status"
+    lambda: |-
+      float v = id(co_ze730).state;
+      if (std::isnan(v)) return {"Unknown"};
+      // Illustrative thresholds, adjust to your needs
+      if (v < 30) return {"Normal"};
+      if (v < 50) return {"Elevated"};
+      return {"High"};
+    update_interval: 5s
