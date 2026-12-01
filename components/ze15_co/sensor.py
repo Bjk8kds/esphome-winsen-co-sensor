@@ -1,3 +1,5 @@
+import logging
+
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.components import sensor, uart, binary_sensor
@@ -9,6 +11,8 @@ from esphome.const import (
     UNIT_PARTS_PER_MILLION,
     ENTITY_CATEGORY_DIAGNOSTIC,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 FINAL_VALIDATE_SCHEMA = uart.final_validate_device_schema(
     "ze15_co",
@@ -39,6 +43,15 @@ def validate_update_interval(config):
                 f"update_interval must be at least 5s for Q&A mode. "
                 f"You set {interval_seconds}s. "
                 "For real-time monitoring, remove update_interval to use Initiative mode."
+            )
+        # Manual: without a query for 30s, the module switches back
+        # to initiative upload mode.
+        if interval_ms >= 30000:
+            _LOGGER.warning(
+                "ze15_co: update_interval is %ss. Without a query for 30s the "
+                "ZE15-CO switches back to initiative upload mode, so it will stream "
+                "data every second between requests (those frames are ignored).",
+                interval_ms / 1000,
             )
     return config
 
