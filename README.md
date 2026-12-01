@@ -152,7 +152,7 @@ sensor:
       name: "CO Sensor Fault"
 ```
 
-> Without a command for 30s, the ZE15-CO switches back to Initiative mode by itself.
+> ℹ️ Without a command for 30s, the ZE15-CO switches back to Initiative mode by itself.
 > With `update_interval` of 30s or more, it streams data every second between requests;
 > those frames are ignored, so one value is published per interval (ESPHome shows a warning at validation).
 
