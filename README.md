@@ -152,10 +152,14 @@ sensor:
       name: "CO Sensor Fault"
 ```
 
+> ℹ️ Without a query for 30s, the ZE15-CO switches back to Initiative mode by itself.
+> With `update_interval` of 30s or more, it streams data every second between requests;
+> those frames are ignored, so one value is published per interval (ESPHome shows a warning at validation).
+
 ### ZE730-CO
 
 Like ZE15-CO, the component **automatically selects the operating mode** based on your configuration.
-The module powers on in Q&A mode and switches to active upload (Initiative) mode by itself after 10 seconds without a command, so no mode command is sent.
+No mode command is sent: the module powers on in Q&A mode and manages the mode switch by itself.
 
 #### Real-time Monitoring (Initiative Mode)
 **No `update_interval`** = Receives data every second, including the fault flag
@@ -180,8 +184,12 @@ sensor:
       name: "Carbon Monoxide"
 ```
 
-> ℹ️ In Q&A mode `sensor_fault` is not available: the ZE730-CO Q&A response carries no fault flag, so the configuration is rejected if both are set.
-> With `update_interval` of 10s or more, the module falls back to active upload mode between requests (ESPHome shows a warning at validation).
+> ℹ️ Without a command for 10s, the ZE730-CO switches back to Initiative mode by itself.
+> With `update_interval` of 10s or more, it streams data every second between requests;
+> those frames are ignored, so one value is published per interval (ESPHome shows a warning at validation).
+
+> ℹ️ `sensor_fault` is not available in Q&A mode: the ZE730-CO Q&A response carries no
+> fault flag, so the configuration is rejected if both are set.
 
 ## Configuration Parameters
 
