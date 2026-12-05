@@ -24,7 +24,7 @@ void ZE07COSensor::setup() {
     this->read_byte(&dummy);
   }
 
-  // Set mode first before waking up
+  // Set operating mode
   if (this->mode_ == MODE_QA) {
     ESP_LOGCONFIG(TAG, "Setting ZE07-CO to Q&A mode");
     this->send_command_(CMD_SET_QA_MODE, 9);
