@@ -9,6 +9,8 @@ ESPHome external components for Winsen electrochemical carbon monoxide (CO) sens
 
 ## Supported Sensors
 
+<img src="https://www.winsen-sensor.com/d/pic/newpic/ze07-co.jpg" alt="ZE07-CO" height="200"><img src="https://www.winsen-sensor.com/d/pic/newpic/ze15.jpg" alt="ZE15-CO" height="200"><img src="https://www.winsen-sensor.com/d/pic/newpic/ze730-co.jpg" alt="ZE730-CO" height="200">
+
 | Sensor | Range | Resolution | Status | Component |
 |--------|-------|------------|--------|-----------|
 | **ZE07-CO** | 0-500 ppm | 0.1 ppm | 🟡 Released, Pending Test | `ze07_co` |
