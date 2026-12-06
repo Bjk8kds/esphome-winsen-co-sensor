@@ -337,11 +337,11 @@ binary_sensor:
 ### Debug Logging
 ```yaml
 logger:
-  level: DEBUG
+  level: VERBOSE
   logs:
-    ze07_co: VERY_VERBOSE
-    ze15_co: VERY_VERBOSE
-    ze730_co: VERY_VERBOSE
+    ze07_co: VERBOSE
+    ze15_co: VERBOSE
+    ze730_co: VERBOSE
 ```
 
 ## Documentation
