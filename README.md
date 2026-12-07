@@ -50,7 +50,7 @@ external_components:
 |-------------|-----------|----------|
 | PIN 15 | 5V | Power Supply (5-12V DC) |
 | PIN 5, 14 | GND | Ground |
-| PIN 8 | GPIO16 | TX → ESP RX |
+| PIN 8 | GPIO16 | TX → ESP RX (3.0V level) |
 | PIN 7 | GPIO17 | RX ← ESP TX (required for Q&A mode) |
 
 ### ZE15-CO
@@ -59,7 +59,7 @@ external_components:
 |-------------|-----------|----------|
 | PIN 15 | 5V | Power Supply (5-12V DC) |
 | PIN 5, 14 | GND | Ground |
-| PIN 8 | GPIO16 | TX → ESP RX |
+| PIN 8 | GPIO16 | TX → ESP RX (3.0V level) |
 | PIN 7 | GPIO17 | RX ← ESP TX (for Q&A mode) |
 
 ### ZE730-CO
