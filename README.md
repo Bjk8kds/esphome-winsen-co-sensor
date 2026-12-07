@@ -75,16 +75,13 @@ external_components:
 > For ZE07-CO, Passive mode without TX assumes the module is in its default
 > initiative upload mode (the component cannot send the mode command without TX).
 
-> ⚠️ **UART voltage level (ZE07-CO / ZE15-CO)**: Winsen's manuals specify the UART
-> pins at a **3.0V** level (ZE07-CO: "0~3.0V"; ZE15-CO: "TTL 3V", with a 3.0V output
-> on PIN1), not 3.3V.
-> - Sensor TX → ESP RX: 3.0V is read as logic high by the ESP32, no adapter needed.
-> - ESP TX → sensor RX: the ESP drives 3.3V into a 3.0V input. The sensor's tolerance
->   is not stated in the manual and has not been verified. A series resistor
->   (≈1–2.2 kΩ) or a voltage divider on this line is recommended.
-> - If you only use Initiative/Passive mode, you can leave ESP TX disconnected.
+> ℹ️ **UART voltage level (ZE07-CO / ZE15-CO)**: Winsen's manuals specify the UART
+> pins at a **3.0V** level (measured on a ZE15-CO: PIN1 ≈ 3.0V, TXD idle ≈ 3.0V).
+> Winsen's official store stated that 3.3V MCUs such as the ESP32 can generally be
+> connected directly, while 5V systems should use a current-limiting resistor.
+> A series resistor (≈330 Ω–1 kΩ) on ESP TX → sensor RX remains optional for 3.3V hosts.
 >
-> ZE730-CO uses a 3.3V level on both pins, so this does not apply to it.
+> ZE730-CO uses a 3.3V level on both pins.
 
 > ⚠️ **ZE730-CO**: the supply range is narrower than ZE07/ZE15 (5V ±0.5V, not 5-12V).
 
