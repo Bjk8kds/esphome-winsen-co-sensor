@@ -77,9 +77,9 @@ external_components:
 
 > ℹ️ **UART voltage level (ZE07-CO / ZE15-CO)**: Winsen's manuals specify the UART
 > pins at a **3.0V** level (measured on a ZE15-CO: PIN1 ≈ 3.0V, TXD idle ≈ 3.0V).
-> Winsen's official store stated that 3.3V MCUs such as the ESP32 can generally be
-> connected directly, while 5V systems should use a current-limiting resistor.
-> A series resistor (≈330 Ω–1 kΩ) on ESP TX → sensor RX remains optional for 3.3V hosts.
+> Winsen has confirmed that both modules can be connected directly to the ESP32's
+> 3.3V UART pins in both directions (TXD ↔ RXD, common ground).
+> For 5V hosts, a current-limiting resistor is recommended.
 >
 > ZE730-CO uses a 3.3V level on both pins.
 
