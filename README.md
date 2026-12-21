@@ -239,6 +239,16 @@ sensor:
 > If `update_interval` is at or above that limit, the sensor streams data every second between requests,
 > those frames are ignored, so one value is still published per interval (ESPHome shows a warning at validation).
 
+> ℹ️ **ZE07-CO / ZE15-CO (observed)**: In clean air, the lowest reported value is 0.5 ppm; it never
+> goes below that (seen on both modules). This comes from the module itself, not from the
+> ESPHome component. If you prefer 0 ppm in clean air, add a filter in your YAML:
+> `- lambda: return x <= 0.5 ? 0.0f : x;`
+
+> ℹ️ **ZE730-CO (observed)**: On a new module, readings of up to ~12 ppm in clean air appeared
+> several minutes after power-up during the first sessions, then no longer occurred after
+> about an hour of cumulative operation. Allow a new module to run for a while before trusting
+> its readings.
+
 ## Examples
 
 ### Basic Configuration
