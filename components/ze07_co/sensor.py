@@ -85,7 +85,7 @@ async def to_code(config):
             interval = 60000  # Default 60 seconds in milliseconds
         interval_ms = max(5000, int(interval.total_milliseconds if hasattr(interval, 'total_milliseconds') else interval))
         cg.add(var.set_update_interval(interval_ms))
-    # For PASSIVE mode, update_interval is ignored (sensor sends data every second)
+    # For PASSIVE mode, update_interval is ignored.
         
     if CONF_CO in config:
         sens = await sensor.new_sensor(config[CONF_CO])
