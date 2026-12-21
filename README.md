@@ -232,6 +232,7 @@ sensor:
 | **Warm-up Time** | 3 minutes | 30 seconds | 3 minutes |
 | **First-use Warm-up** | ≥5 minutes | ≥5 minutes | ≥20 minutes |
 
+> ℹ️ Readings are ignored during the warm-up time after boot.
 > ℹ️ **ZE15-CO / ZE730-CO**: in Q&A mode, the sensor switches back to Initiative mode by itself
 > if it receives no query for 30s (ZE15-CO) or 10s (ZE730-CO).
 > If `update_interval` is at or above that limit, the sensor streams data every second between requests,
