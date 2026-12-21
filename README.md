@@ -15,7 +15,7 @@ ESPHome external components for Winsen electrochemical carbon monoxide (CO) sens
 |--------|-------|------------|--------|-----------|
 | **ZE07-CO** | 0-500 ppm | 0.1 ppm | ✅ Tested | `ze07_co` |
 | **ZE15-CO** | 0-500 ppm | 0.1 ppm | ✅ Tested | `ze15_co` |
-| **ZE730-CO** | 0-1000 ppm | 1 ppm | 🟡 Released, Pending Test | `ze730_co` |
+| **ZE730-CO** | 0-1000 ppm | 1 ppm | ✅ Tested | `ze730_co` |
 
 ## Features
 
