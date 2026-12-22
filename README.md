@@ -341,7 +341,15 @@ binary_sensor:
 ### Mode Issues
 - **ZE07-CO**: Verify `mode` parameter and TX connection for Q&A mode
 - **ZE15-CO**: Check if `update_interval` is set correctly
-- **ZE730-CO**: Check if `update_interval` is set correctly; `sensor_fault` only works without it
+- **ZE730-CO**: Check if `update_interval` is set correctly, `sensor_fault` only works without it
+
+### Non-zero Readings in Clean Air
+- **ZE07-CO / ZE15-CO**: the lowest reported value is 0.5 ppm, it never goes below that.
+  This comes from the module itself. If you prefer 0 ppm in clean air, add a filter:
+  `- lambda: return x <= 0.5 ? 0.0f : x;`
+- **ZE730-CO**: on a new module, readings of up to ~12 ppm may appear several minutes after
+  power-up during the first sessions. Keep the module powered for about an hour;
+  avoid power cycling it repeatedly during this time.
 
 ### Debug Logging
 ```yaml
